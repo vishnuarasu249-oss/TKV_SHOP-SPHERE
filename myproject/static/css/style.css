@@ -1,0 +1,524 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600;700&display=swap');
+
+/* ==========================================================================
+   ShopSphere — one stylesheet, soft 3D "clay" look
+   Works with your existing templates (element selectors only).
+   Optional: wrap each product in <div class="products"><div class="product">…
+   ========================================================================== */
+
+:root {
+  --bg: #e4e9f7;
+  --surface: #f4f6ff;
+  --ink: #1d2340;
+  --muted: #5a6285;
+
+  --primary: #5b5bf0;
+  --primary-edge: #3333b8;
+  --amber: #ffb703;
+  --amber-edge: #c78500;
+  --danger: #d62f5a;
+  --danger-edge: #9b1c3e;
+
+  --slab-edge: #c3cbe6;
+  --shadow: rgba(38, 44, 110, 0.28);
+
+  --font-head: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 12% 8%, #ffffff 0, transparent 38%),
+    radial-gradient(circle at 92% 92%, #cfd8ff 0, transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* two decorative 3D spheres behind the content */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+body::before {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  right: -120px;
+  background: radial-gradient(circle at 32% 28%, #fff 0, #a9a9ff 38%, #5b5bf0 72%, #2a2a8f 100%);
+  opacity: 0.5;
+}
+body::after {
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
+  left: -90px;
+  background: radial-gradient(circle at 32% 28%, #fff 0, #ffe08a 36%, #ffb703 74%, #b57f00 100%);
+  opacity: 0.55;
+}
+
+/* ---------- Headings (extruded 3D text) ---------- */
+
+h1 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  text-align: center;
+  margin: 24px 16px 12px;
+  color: var(--ink);
+  text-shadow:
+    1px 1px 0 #b9c3ea,
+    2px 2px 0 #b9c3ea,
+    3px 3px 0 #b9c3ea,
+    4px 4px 0 #b9c3ea,
+    5px 5px 0 #b9c3ea,
+    8px 12px 16px rgba(38, 44, 110, 0.3);
+}
+
+h1:empty {
+  display: none;
+}
+
+center {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px 72px;
+}
+
+center h1 {
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+}
+
+/* status / error messages that carry an inline red colour */
+center h1[style] {
+  display: inline-block;
+  font: 700 0.95rem/1.4 var(--font-body);
+  color: var(--danger) !important;
+  text-shadow: none;
+  margin: 8px 0;
+  padding: 12px 18px;
+  background: #ffe3ea;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #f3b3c3;
+}
+
+/* profile details (the h1 that contains <br> lines) */
+center h1:has(br) {
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 26px 30px;
+  text-align: left;
+  font: 600 1.05rem/2 var(--font-body);
+  text-shadow: none;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 10px 0 var(--slab-edge),
+    0 30px 50px -10px var(--shadow);
+}
+
+/* ---------- Navbar ---------- */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+  padding: 14px clamp(14px, 3vw, 36px);
+  background: linear-gradient(#ffffff, #eef1fc);
+  border-radius: 0 0 22px 22px;
+  box-shadow:
+    inset 0 -2px 0 #dfe5f7,
+    0 8px 0 var(--slab-edge),
+    0 22px 34px -10px var(--shadow);
+}
+
+.logo {
+  transform: perspective(600px) rotateX(8deg) rotateY(-10deg);
+  transform-origin: left center;
+}
+
+.logo h1 {
+  margin: 0;
+  text-align: left;
+  font-size: 1.9rem;
+  letter-spacing: 0.01em;
+  color: var(--primary);
+  text-shadow:
+    1px 1px 0 #1f1f6b,
+    2px 2px 0 #1f1f6b,
+    3px 3px 0 #1f1f6b,
+    4px 4px 0 #1f1f6b,
+    5px 5px 0 #1f1f6b,
+    6px 6px 0 #1f1f6b,
+    9px 12px 14px rgba(31, 31, 107, 0.35);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.links form {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.links a {
+  padding: 0.55em 1em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--slab-edge), 0 10px 14px -4px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.links a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--slab-edge), 0 14px 16px -4px var(--shadow);
+}
+.links a:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--slab-edge);
+}
+
+/* ---------- Buttons (extruded, press down on click) ---------- */
+
+button,
+input[type="submit"],
+center > a,
+.product > a {
+  --btn: var(--primary);
+  --edge: var(--primary-edge);
+  --depth: 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px;
+  padding: 0.85em 1.5em;
+  font: 700 0.95rem/1 var(--font-body);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  background: var(--btn);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 80%, #fff), var(--btn));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 var(--depth) 0 var(--edge),
+    0 calc(var(--depth) + 10px) 18px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+center > a:hover,
+.product > a:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 calc(var(--depth) + 2px) 0 var(--edge),
+    0 calc(var(--depth) + 14px) 22px var(--shadow);
+}
+
+button:active,
+input[type="submit"]:active,
+center > a:active,
+.product > a:active {
+  transform: translateY(calc(var(--depth) - 1px));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 var(--edge),
+    0 4px 8px var(--shadow);
+}
+
+/* Offer button */
+input[name="offer"] {
+  --btn: var(--amber);
+  --edge: var(--amber-edge);
+  color: var(--ink);
+}
+
+/* navbar buttons are smaller */
+.links button,
+.links input[type="submit"] {
+  --depth: 4px;
+  margin: 0;
+  padding: 0.65em 1.1em;
+  font-size: 0.85rem;
+}
+
+/* ---------- Form fields (sunken / inset) ---------- */
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input:not([type="submit"]):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  padding: 0.8em 1em;
+  font: 500 1rem var(--font-body);
+  color: var(--ink);
+  background: #e9edfb;
+  border: 0;
+  border-radius: 12px;
+  box-shadow:
+    inset 4px 4px 8px #c5cde6,
+    inset -4px -4px 8px #ffffff;
+}
+
+input[readonly] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* navbar search stays compact */
+.links input[type="text"] {
+  width: 200px;
+  padding: 0.6em 0.9em;
+  font-size: 0.9rem;
+}
+
+/* card around every form that holds real fields (login, register, reset, forgot…) */
+center > form:has(input:is([type="text"], [type="password"], [type="email"])) {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 28px;
+  text-align: left;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 10px 0 var(--slab-edge),
+    0 30px 50px -10px var(--shadow);
+}
+
+center > form:has(input:is([type="text"], [type="password"], [type="email"])) br {
+  display: none;
+}
+
+center > form:has(input:is([type="text"], [type="password"], [type="email"])) input:not([type="submit"]):not([type="hidden"]) {
+  margin-bottom: 18px;
+}
+
+center > form:has(input:is([type="text"], [type="password"], [type="email"])) button {
+  width: calc(100% - 12px);
+  margin-top: 4px;
+}
+
+/* category buttons on home page */
+center > form:not(:has(input:is([type="text"], [type="password"], [type="email"]))) {
+  display: inline-block;
+  margin: 0;
+}
+
+/* ---------- Product images (tilted 3D slab) ---------- */
+
+center > img,
+.product img {
+  display: block;
+  width: min(260px, 72vw);
+  aspect-ratio: 1 / 1;
+  margin: 28px auto 14px;
+  object-fit: cover;
+  background: #fff;
+  border-radius: 22px;
+  transform: perspective(700px) rotateY(-14deg) rotateX(5deg);
+  box-shadow:
+    10px 12px 0 var(--slab-edge),
+    24px 30px 36px var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+center > img:hover,
+.product img:hover {
+  transform: perspective(700px) rotateY(0deg) rotateX(0deg) translateY(-6px);
+  box-shadow:
+    6px 8px 0 var(--slab-edge),
+    18px 34px 40px var(--shadow);
+}
+
+/* ---------- Optional product grid (wrap products in these classes) ---------- */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 32px;
+  padding: 12px 0;
+  perspective: 1000px;
+}
+
+.product {
+  padding: 8px 18px 22px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 10px 0 var(--slab-edge),
+    0 26px 40px -12px var(--shadow);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease;
+}
+.product:hover {
+  transform: rotateX(4deg) rotateY(-6deg) translateY(-6px);
+}
+.product img {
+  transform: perspective(700px) translateZ(40px) rotateY(-10deg);
+}
+
+/* ---------- Cart table (rows are raised slabs) ---------- */
+
+table {
+  width: min(100%, 1000px);
+  margin: 20px auto;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: center;
+  border: 0;
+}
+
+th {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 6px 0 var(--primary-edge);
+}
+th:first-child {
+  border-radius: 14px 0 0 14px;
+}
+th:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+td {
+  background: var(--surface);
+  box-shadow: 0 6px 0 var(--slab-edge);
+}
+td:first-child {
+  border-radius: 14px 0 0 14px;
+}
+td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+/* + / − / remove chips inside the table */
+td a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  margin: 0 6px;
+  padding: 0 8px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--slab-edge);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+td a:hover {
+  transform: translateY(-1px);
+}
+td a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--slab-edge);
+}
+td:last-child a {
+  padding: 0 14px;
+  color: #fff;
+  background: var(--danger);
+  box-shadow: 0 3px 0 var(--danger-edge);
+}
+td:last-child a:active {
+  box-shadow: 0 1px 0 var(--danger-edge);
+}
+
+/* ---------- Accessibility & responsive ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+  .product:hover,
+  center > img:hover,
+  .product img:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .links {
+    width: 100%;
+  }
+  .links form {
+    width: 100%;
+  }
+  .links input[type="text"] {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  table {
+    font-size: 0.8rem;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+  }
+  center > form:has(input:is([type="text"], [type="password"], [type="email"])) {
+    padding: 22px 18px;
+  }
+}

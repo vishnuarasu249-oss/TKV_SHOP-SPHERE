@@ -1,0 +1,33 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+    <h1>CART PAGE</h1>
+    <table border="1">
+        <tr>
+            <th>Sl. No</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total price</th>
+            <th>Remove</th>
+        </tr>
+        {% for i in cartproduct %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.pname}}</td>
+                <td>{{i.pcategory}}</td>
+                <td>{{i.price}}</td>
+                <td><a href="{% url 'decrement' i.id %}">-</a> {{i.quantity}} <a href="{% url 'increment' i.id %}">+</a></td>
+                <td>{{i.totalprice}}</td>
+                <td><a href="{% url 'remove' i.id %}">REMOVE</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+    <h1>TOTAL AMOUNT: {{TA}}</h1>
+{% if cartproduct %}
+    <a href="{% url 'checkout' %}">BUY NOW</a>
+{% endif %}
+</center>
+{% endblock %}

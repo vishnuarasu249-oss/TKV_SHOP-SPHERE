@@ -1,0 +1,28 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+    <h1>ORDER SUMMARY</h1>
+    <table border="1">
+        <tr>
+            <th>Sl. No</th>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Total price</th>
+        </tr>
+        {% for i in cartproduct %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.pname}}</td>
+                <td>{{i.quantity}}</td>
+                <td>{{i.totalprice}}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <h1>AMOUNT TO PAY: {{TA}}</h1>
+
+    <h1>ORDER PLACED SUCCESSFULLY ✅</h1>
+    <p>Thank you for shopping with TKV_ShopSphere!</p>
+    <a href="{% url 'cart' %}">BACK TO CART</a>
+</center>
+{% endblock %}
